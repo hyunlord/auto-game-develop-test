@@ -1,0 +1,48 @@
+version: "1.0"
+ticket: "WS-042"
+description: "정착지 인구 표시 검증"
+
+checks:
+  - id: "CHK-001"
+    layer: 0
+    description_ko: "정착지 인구가 0이 아닌 실제 숫자"
+    description_en: "Settlement population nonzero after founding"
+    test_target: "sim-test::settlement_population_nonzero"
+
+  - id: "CHK-002"
+    layer: 0
+    description_ko: "성비 합산 = 총 인구"
+    description_en: "Male + female count equals total population"
+    test_target: "sim-test::settlement_gender_sum_equals_total"
+
+  - id: "CHK-003"
+    layer: 0
+    description_ko: "연령 분포 합산 = 총 인구"
+    description_en: "Age distribution sums to total population"
+    test_target: "sim-test::settlement_age_distribution_sums_to_total"
+
+  - id: "CHK-004"
+    layer: 0
+    description_ko: "정착지 존재 확인"
+    description_en: "Settlement exists after founding"
+    test_target: "sim-test::settlement_exists_after_founding"
+
+  - id: "CHK-005"
+    layer: 1
+    description_ko: "SimBridge가 'pop' 키로 인구 반환"
+    description_en: "SimBridge returns population under 'pop' key"
+    method: "get_world_summary"
+    assertions:
+      - condition: "has_key"
+        value: "pop"
+
+  - id: "CHK-006"
+    layer: 2
+    description_ko: "정착지 탭 인구 레이블이 숫자 표시"
+    description_en: "Settlement tab population label shows number"
+    scene: "res://scenes/ui/panels/list_panel.tscn"
+    assertions:
+      - node_path: "*/PopulationLabel"
+        property: "text"
+        condition: "matches"
+        pattern: "^[1-9]\\d*$"

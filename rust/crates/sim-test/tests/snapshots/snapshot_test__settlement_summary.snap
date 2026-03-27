@@ -1,0 +1,11 @@
+---
+source: crates/sim-test/tests/snapshot_test.rs
+assertion_line: 23
+expression: settlements
+---
+- entity_id: "[id]"
+  name: Settlement_1
+  pop: "[pop]"
+  male: "[count]"
+  female: "[count]"
+  founded_tick: 0

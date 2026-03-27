@@ -1,0 +1,44 @@
+version: "1.0"
+ticket: "WS-043"
+description: "연대기 이벤트 생성 검증"
+
+checks:
+  - id: "CHK-001"
+    layer: 0
+    description_ko: "N틱 후 이벤트 생성 확인"
+    description_en: "Chronicle events generated after ticks"
+    test_target: "sim-test::chronicle_events_generated_after_ticks"
+
+  - id: "CHK-002"
+    layer: 0
+    description_ko: "이벤트 틱 번호 유효 범위"
+    description_en: "Chronicle events have valid tick numbers"
+    test_target: "sim-test::chronicle_events_have_valid_tick"
+
+  - id: "CHK-003"
+    layer: 0
+    description_ko: "에이전트 상태 이벤트에 actor_id 존재"
+    description_en: "Agent status events have actor_id"
+    test_target: "sim-test::chronicle_agent_status_events_have_actor_id"
+
+  - id: "CHK-004"
+    layer: 0
+    description_ko: "정착지 설립 이벤트 생성"
+    description_en: "Settlement founded event generated"
+    test_target: "sim-test::settlement_founded_event_generated"
+
+  - id: "CHK-005"
+    layer: 0
+    description_ko: "밴드 결성 이벤트 생성"
+    description_en: "Band formed event generated"
+    test_target: "sim-test::band_formed_event_generated"
+
+  - id: "CHK-006"
+    layer: 2
+    description_ko: "연대기 패널에 이벤트 목록 표시"
+    description_en: "Chronicle panel displays event list"
+    scene: "res://scenes/ui/panels/chronicle_panel.tscn"
+    assertions:
+      - node_path: "*/EventList"
+        property: "item_count"
+        condition: "> 0"

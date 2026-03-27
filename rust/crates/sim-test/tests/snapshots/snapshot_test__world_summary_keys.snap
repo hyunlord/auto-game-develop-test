@@ -1,0 +1,10 @@
+---
+source: crates/sim-test/tests/snapshot_test.rs
+assertion_line: 16
+expression: keys
+---
+- agent_count
+- event_count
+- settlement_count
+- tick
+- total_population

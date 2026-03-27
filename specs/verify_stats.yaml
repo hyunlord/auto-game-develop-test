@@ -1,0 +1,33 @@
+version: "1.0"
+ticket: "WS-044"
+description: "통계 인구통계학적 데이터 검증"
+
+checks:
+  - id: "CHK-001"
+    layer: 0
+    description_ko: "에이전트 스트레스 값 유효 범위 [0, 1]"
+    description_en: "Agent stress values in valid range [0, 1]"
+    test_target: "sim-test::agent_stress_in_valid_range"
+
+  - id: "CHK-002"
+    layer: 0
+    description_ko: "엔티티 ID 중복 없음"
+    description_en: "No duplicate entity IDs"
+    test_target: "sim-test::no_duplicate_entity_ids"
+
+  - id: "CHK-003"
+    layer: 0
+    description_ko: "인구가 음수가 아님"
+    description_en: "Population is always non-negative"
+    test_target: "sim-test::population_always_non_negative"
+
+  - id: "CHK-004"
+    layer: 2
+    description_ko: "통계 패널 성비 차트 표시"
+    description_en: "Stats panel displays gender ratio chart"
+    scene: "res://scenes/ui/panels/stats_panel.tscn"
+    assertions:
+      - node_path: "*/GenderChart"
+        property: "visible"
+        condition: "matches"
+        pattern: "true"

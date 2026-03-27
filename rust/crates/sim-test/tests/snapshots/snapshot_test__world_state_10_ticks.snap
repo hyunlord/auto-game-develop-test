@@ -1,0 +1,10 @@
+---
+source: crates/sim-test/tests/snapshot_test.rs
+assertion_line: 8
+expression: summary
+---
+agent_count: 10
+event_count: 23
+settlement_count: 1
+tick: 10
+total_population: 10

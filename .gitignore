@@ -1,0 +1,9 @@
+# Build artifacts
+rust/target/
+
+# OMC state
+.omc/
+
+# Verification runner output (generated at runtime)
+verification_result.json
+repair_context.json

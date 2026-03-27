@@ -1,0 +1,10 @@
+[package]
+name = "sim-bridge"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sim-core = { path = "../sim-core" }
+sim-engine = { path = "../sim-engine" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
